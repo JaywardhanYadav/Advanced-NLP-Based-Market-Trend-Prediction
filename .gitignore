@@ -1,0 +1,27 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+venv/
+ENV/
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Ignore project explanation and documentation files not meant for upload
+Project_Explanation.txt
+
+# Model artifacts and large binary files
+outputs/bert_model/
+*.safetensors
+
+# Logs and temp files
+*.log

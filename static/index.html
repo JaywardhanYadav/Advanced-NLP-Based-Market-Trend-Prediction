@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProTrade AI Terminal</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="terminal-bg"></div>
+    
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="logo">
+            <span class="material-symbols-outlined icon-glow">monitoring</span>
+            <h1>ProTrade <span>AI</span></h1>
+        </div>
+        <div class="nav-metrics">
+            <div class="nav-stat"><span class="label">STATUS</span><span class="value text-green">ONLINE</span></div>
+            <div class="nav-stat"><span class="label">MODEL</span><span class="value">BERT_RF_v1</span></div>
+        </div>
+    </nav>
+
+    <div class="terminal-grid">
+        
+        <!-- Left Panel: Input & Controls -->
+        <aside class="panel input-panel">
+            <div class="panel-header">
+                <span class="material-symbols-outlined">tune</span>
+                <h2>Parameters</h2>
+            </div>
+            
+            <div class="input-group">
+                <label for="stock-select">Target Asset</label>
+                <div class="select-wrapper">
+                    <span class="material-symbols-outlined input-icon">account_balance</span>
+                    <select id="stock-select">
+                        <option value="AAPL">AAPL (Apple)</option>
+                        <option value="TSLA">TSLA (Tesla)</option>
+                        <option value="RELIANCE">RELIANCE (Reliance)</option>
+                        <option value="TCS">TCS (Tata)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="news-input">Market Context / News</label>
+                <div class="textarea-wrapper">
+                    <textarea id="news-input" rows="6" placeholder="Enter market catalysts here...">Apple just reported incredible Q4 earnings, shattering all expectations! Analysts are extremely bullish on the stock.</textarea>
+                </div>
+            </div>
+
+            <button id="analyze-btn" class="cyber-btn">
+                <span class="material-symbols-outlined btn-icon">online_prediction</span>
+                <span class="btn-text">Execute Analysis</span>
+                <div class="spinner hidden"></div>
+            </button>
+        </aside>
+
+        <!-- Center Panel: Interactive Chart -->
+        <main class="panel chart-panel">
+            <div class="panel-header">
+                <span class="material-symbols-outlined">candlestick_chart</span>
+                <h2>Live Price Action (6M)</h2>
+                <span id="chart-stock-label" class="stock-badge">AAPL</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+        </main>
+
+        <!-- Right Panel: AI Predictions -->
+        <aside class="panel prediction-panel">
+            <div class="panel-header">
+                <span class="material-symbols-outlined">psychology</span>
+                <h2>AI Intelligence</h2>
+            </div>
+            
+            <div class="prediction-cards hidden" id="results-container">
+                
+                <!-- Sentiment Block -->
+                <div class="cyber-card sentiment-card">
+                    <h3>Context Sentiment</h3>
+                    <div class="sentiment-row">
+                        <span id="sentiment-icon" class="material-symbols-outlined large-icon">remove</span>
+                        <div class="sentiment-data">
+                            <span id="sentiment-badge" class="badge">Awaiting...</span>
+                            <span class="sub-text">Propagated Score: <strong id="sentiment-score">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend Block -->
+                <div class="cyber-card trend-card">
+                    <h3>Next-Day Forecast</h3>
+                    <div class="trend-row">
+                        <span id="trend-icon" class="material-symbols-outlined large-icon">help</span>
+                        <div class="trend-data">
+                            <span id="trend-badge" class="badge">Awaiting...</span>
+                            <span class="sub-text">Confidence: <strong id="confidence-score">0%</strong></span>
+                        </div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="mini-stat"><span>Last Close</span><strong id="latest-close">$0.00</strong></div>
+                        <div class="mini-stat"><span>1D Return</span><strong id="return-1d">0.00%</strong></div>
+                    </div>
+                </div>
+
+            </div>
+            <div id="idle-state" class="idle-state">
+                <span class="material-symbols-outlined massive-icon">radar</span>
+                <p>Waiting for execution command...</p>
+            </div>
+        </aside>
+
+        <!-- Bottom Panel: Explainability (LIME / SHAP) -->
+        <section class="panel explain-panel">
+            <div class="panel-header">
+                <span class="material-symbols-outlined">visibility</span>
+                <h2>Model Explainability</h2>
+            </div>
+            <div class="explain-grid hidden" id="explain-container">
+                <div class="lime-section">
+                    <h3>Local Interpretability (LIME)</h3>
+                    <p class="helper-text">Which words influenced the sentiment?</p>
+                    <div id="lime-output" class="lime-box"></div>
+                </div>
+                <div class="global-section">
+                    <h3>Global Feature Impact (SHAP)</h3>
+                    <p class="helper-text">Overall model weights</p>
+                    <img src="/plots/shap_feature_importance.png" alt="SHAP Plot" class="explain-img" onerror="this.style.display='none'">
+                </div>
+            </div>
+        </section>
+
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
